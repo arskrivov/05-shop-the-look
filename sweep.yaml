@@ -1,0 +1,18 @@
+program: train_shop_the_look.py
+command:
+  - python
+  - ${program}
+  - ${args}
+method: bayes
+metric:
+  name: eval_loss
+  goal: minimize
+parameters:
+  learning_rate:
+    min: 0.0001
+    max: 0.001
+  regularization:
+    min: 0.001
+    max: 0.5
+  output_size:
+    values: [32, 64, 96]
